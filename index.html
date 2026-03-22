@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Lounge NYC — Training Made Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #c8f135;
+    --lime-dark: #a8d020;
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: #222222;
+    --white: #f5f5f5;
+    --muted: #777;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(8,8,8,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 3px; color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    font-family: 'Syne', sans-serif; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; transition: color .2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--lime); transform: scaleX(0); transition: transform .3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--lime); color: var(--black); padding: 10px 22px;
+    border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    text-decoration: none; transition: all .2s;
+  }
+  .nav-cta:hover { background: var(--white); transform: scale(1.04); }
+  .nav-toggle { display: none; background: none; border: none; color: var(--white); cursor: pointer; font-size: 24px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 80% 70% at 60% 50%, #1c2800 0%, var(--black) 70%);
+    padding: 120px 48px 80px;
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(140px,20vw,280px);
+    color: rgba(200,241,53,0.04); white-space: nowrap; pointer-events: none;
+    user-select: none; letter-spacing: 10px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,241,53,0.1); border: 1px solid rgba(200,241,53,0.3);
+    border-radius: 50px; padding: 6px 16px; font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--lime); margin-bottom: 28px;
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+  h1.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px); line-height: .95; letter-spacing: 2px;
+    max-width: 900px; animation: fadeUp .7s .1s ease both;
+  }
+  h1.hero-title em { color: var(--lime); font-style: normal; }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); max-width: 520px; margin-top: 24px;
+    font-weight: 300; animation: fadeUp .7s .2s ease both;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--lime); color: var(--black); padding: 16px 34px;
+    border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none; transition: all .25s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #d8ff45; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(200,241,53,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--white); padding: 16px 34px;
+    border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none; transition: all .25s; border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px; padding-top: 40px;
+    border-top: 1px solid var(--border); animation: fadeUp .7s .4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--lime); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+  .hero-img-wrap {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+    overflow: hidden; opacity: .55;
+  }
+  .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 60%),
+                linear-gradient(to top, var(--black) 0%, transparent 40%);
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 48px; }
+  .section-label {
+    display: inline-block; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 20px;
+  }
+  h2.section-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 80px);
+    line-height: 1; letter-spacing: 1px; max-width: 800px;
+  }
+  h2.section-title span { color: var(--lime); }
+  .section-desc { color: var(--muted); font-size: 17px; max-width: 600px; margin-top: 20px; font-weight: 300; }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-wrap {
+    overflow: hidden; background: var(--lime); padding: 14px 0;
+    border-top: 1px solid var(--lime-dark); border-bottom: 1px solid var(--lime-dark);
+  }
+  .marquee-track {
+    display: flex; gap: 0; animation: marquee 22s linear infinite; width: max-content;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px;
+    color: var(--black); padding: 0 40px; white-space: nowrap;
+  }
+  .marquee-track span.dot { color: var(--black); opacity: .4; padding: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ABOUT / MISSION ── */
+  #about { background: var(--dark); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+  .about-img-container { position: relative; }
+  .about-img-container img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius);
+    display: block; filter: brightness(.85) contrast(1.05);
+  }
+  .about-badge-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--lime); color: var(--black); border-radius: var(--radius);
+    padding: 24px 28px; font-family: 'Syne', sans-serif; font-weight: 700;
+  }
+  .about-badge-float .big-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; display: block; }
+  .about-badge-float small { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .about-text h2 { margin-bottom: 24px; }
+  .about-text p { color: var(--muted); font-size: 17px; line-height: 1.8; font-weight: 300; margin-bottom: 20px; }
+  .feature-list { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .feature-list li { display: flex; align-items: center; gap: 14px; color: var(--white); font-size: 15px; }
+  .feature-list li::before {
+    content: '✓'; width: 28px; height: 28px; border-radius: 50%; background: rgba(200,241,53,0.15);
+    border: 1px solid rgba(200,241,53,0.4); color: var(--lime); font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 40px 36px; position: relative; overflow: hidden;
+    transition: all .3s; cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--lime); transform: scaleX(0); transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .service-card:hover { border-color: rgba(200,241,53,0.3); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px; background: rgba(200,241,53,0.12);
+    border: 1px solid rgba(200,241,53,0.25); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 28px; transition: all .3s;
+  }
+  .service-card:hover .service-icon { background: var(--lime); }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+    margin-bottom: 14px; color: var(--white);
+  }
+  .service-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .service-card .card-link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--lime);
+    text-decoration: none; transition: gap .2s;
+  }
+  .service-card .card-link:hover { gap: 12px; }
+
+  /* ── CLUBS ── */
+  #clubs { background: var(--dark); }
+  .clubs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 60px; }
+  .club-card {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 16/9; cursor: pointer; group: true;
+  }
+  .club-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+  .club-card:hover img { transform: scale(1.07); }
+  .club-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.1) 60%);
+    transition: all .3s;
+  }
+  .club-card:hover .club-overlay { background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.3) 60%); }
+  .club-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 32px; }
+  .club-info h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .club-info p { font-size: 13px; color: rgba(255,255,255,.6); display: flex; align-items: center; gap: 6px; }
+  .club-info p::before { content: '📍'; font-size: 11px; }
+  .club-arrow {
+    position: absolute; top: 20px; right: 20px; width: 40px; height: 40px;
+    background: var(--lime); border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 16px; transform: scale(0);
+    transition: transform .3s; text-decoration: none;
+  }
+  .club-card:hover .club-arrow { transform: scale(1); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--black); }
+  .testimonials-header { margin-bottom: 60px; }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 36px; position: relative; transition: border-color .3s;
+  }
+  .testi-card:hover { border-color: rgba(200,241,53,0.25); }
+  .testi-card .quote-mark {
+    font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--lime);
+    line-height: .6; margin-bottom: 20px; opacity: .4;
+  }
+  .testi-card p { color: #aaa; font-size: 15px; line-height: 1.8; font-weight: 300; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: rgba(200,241,53,0.15);
+    border: 2px solid var(--lime); display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--lime); flex-shrink: 0;
+  }
+  .testi-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: var(--white); }
+  .testi-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stars { color: var(--lime); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+
+  /* ── QUOTE BANNER ── */
+  #quote-banner {
+    padding: 100px 48px;
+    background: var(--lime);
+    text-align: center;
+  }
+  #quote-banner blockquote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 68px);
+    color: var(--black); line-height: 1.1; letter-spacing: 1px; max-width: 900px; margin: 0 auto 20px;
+  }
+  #quote-banner cite { font-family: 'Syne', sans-serif; font-size: 13px; letter-spacing: 2px; color: rgba(0,0,0,.5); font-style: normal; text-transform: uppercase; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; margin-top: 60px; align-items: start; }
+  .contact-info { }
+  .contact-info h2 { margin-bottom: 20px; }
+  .contact-info p { color: var(--muted); font-size: 17px; margin-bottom: 40px; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  }
+  .contact-icon { font-size: 20px; margin-top: 2px; }
+  .contact-item-text .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--lime); font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 4px; }
+  .contact-item-text .value { font-size: 14px; color: var(--white); line-height: 1.6; }
+  .contact-form {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 44px;
+  }
+  .contact-form h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .contact-form .sub { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: var(--dark); border: 1px solid var(--border); color: var(--white);
+    padding: 14px 18px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px;
+    outline: none; transition: border-color .2s; resize: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--lime); }
+  .form-group textarea { height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); border-top: 1px solid var(--border);
+    padding: 64px 48px 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand .logo { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 3px; color: var(--white); margin-bottom: 16px; }
+  .footer-brand .logo span { color: var(--lime); }
+  .footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,241,53,0.1); border: 1px solid rgba(200,241,53,0.25);
+    color: var(--lime); padding: 8px 18px; border-radius: 50px;
+    font-size: 13px; text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 600; letter-spacing: 1px;
+    transition: all .2s;
+  }
+  .social-link:hover { background: var(--lime); color: var(--black); }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--lime); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { color: var(--muted); font-size: 13px; }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-bottom-links a:hover { color: var(--lime); }
+
+  /* ── NEWSLETTER STRIP ── */
+  .newsletter-strip {
+    background: rgba(200,241,53,0.06); border: 1px solid rgba(200,241,53,0.15);
+    border-radius: var(--radius); padding: 32px 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .newsletter-strip h4 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+  .newsletter-strip p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .newsletter-form { display: flex; gap: 12px; flex: 1; max-width: 420px; min-width: 280px; }
+  .newsletter-form input {
+    flex: 1; background: var(--dark); border: 1px solid var(--border); color: var(--white);
+    padding: 12px 18px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .newsletter-form input:focus { border-color: var(--lime); }
+  .newsletter-form button {
+    background: var(--lime); color: var(--black); border: none; padding: 12px 24px;
+    border-radius: 50px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; cursor: pointer; letter-spacing: 1px; transition: all .2s;
+  }
+  .newsletter-form button:hover { background: #d8ff45; }
+
+  /* ── CHATBOT ── */
+  #chatbot-btn {
+    position: fixed; bottom: 32px; right: 32px; z-index: 1000;
+    width: 60px; height: 60px; border-radius: 50%; background: var(--lime);
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; box-shadow: 0 8px 30px rgba(200,241,53,.4);
+    transition: all .25s; animation: botPop .4s .5s ease both;
+  }
+  #chatbot-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(200,241,53,.5); }
+  @keyframes botPop { from { opacity:0; transform: scale(0); } to { opacity:1; transform: scale(1); } }
+  #chatbot-window {
+    position: fixed; bottom: 106px; right: 32px; z-index: 1000;
+    width: 380px; max-height: 580px;
+    background: var(--dark); border: 1px solid var(--border); border-radius: 20px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.7);
+    transform: scale(0); transform-origin: bottom right;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+    opacity: 0;
+  }
+  #chatbot-window.open { transform: scale(1); opacity: 1; }
+  .chat-header {
+    background: var(--lime); padding: 18px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--black);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .chat-header-info h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--black); }
+  .chat-header-info p { font-size: 12px; color: rgba(0,0,0,.55); }
+  .chat-close { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 20px; color: var(--black); padding: 4px; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); }
+  .msg { max-width: 85%; display: flex; flex-direction: column; gap: 4px; }
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+  .msg-bubble {
+    padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.55;
+  }
+  .msg.bot .msg-bubble { background: var(--card); border: 1px solid var(--border); color: var(--white); border-bottom-left-radius: 4px; }
+  .msg.user .msg-bubble { background: var(--lime); color: var(--black); border-bottom-right-radius: 4px; font-weight: 500; }
+  .msg-time { font-size: 10px; color: var(--muted); }
+  .msg.user .msg-time { text-align: right; }
+  .chat-quick-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+  .quick-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--white);
+    padding: 7px 14px; border-radius: 50px; font-size: 12px; cursor: pointer;
+    transition: all .2s; font-family: 'DM Sans', sans-serif;
+  }
+  .quick-btn:hover { border-color: var(--lime); color: var(--lime); }
+  .chat-input-row {
+    display: flex; gap: 10px; padding: 14px 16px;
+    border-top: 1px solid var(--border); background: var(--dark);
+  }
+  .chat-input {
+    flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--white);
+    padding: 10px 16px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .chat-input:focus { border-color: var(--lime); }
+  .chat-send {
+    width: 40px; height: 40px; background: var(--lime); border: none; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: all .2s;
+  }
+  .chat-send:hover { background: #d8ff45; transform: scale(1.08); }
+  .typing-indicator { display: flex; gap: 5px; padding: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; border-bottom-left-radius: 4px; width: fit-content; }
+  .typing-dot { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: typingAnim 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: .2s; }
+  .typing-dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes typingAnim { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none; flex-direction: column; background: var(--dark);
+    border-top: 1px solid var(--border); position: fixed;
+    top: 70px; left: 0; right: 0; z-index: 899; padding: 20px 24px;
+    gap: 16px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--white); text-decoration: none; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--border); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .hero-img-wrap { width: 50%; opacity: .35; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: block; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-img-wrap { display: none; }
+    .services-grid, .clubs-grid, .testi-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: 1fr; }
+    #chatbot-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
+    .form-row { grid-template-columns: 1fr; }
+    #quote-banner { padding: 64px 24px; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: all .7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: all .7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-logo" href="#"><span>FITNESS</span> LOUNGE</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clubs">Our Clubs</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Assessment</a>
+  <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#clubs" onclick="closeMobileNav()">Our Clubs</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#contact" onclick="closeMobileNav()" style="color:var(--lime);">Free Assessment →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg-text">FIT</div>
+  <div class="hero-badge">Est. 2018 · New York City</div>
+  <h1 class="hero-title">TRAINING<br>MADE <em>PERSONAL</em></h1>
+  <p class="hero-sub">The #1 place for your fitness needs. A community where personal trainers and clients come together to transform the workout experience.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get Free Assessment</a>
+    <a href="#services" class="btn-outline">Explore Services</a>
+    <a href="#clubs" class="btn-outline">Our Locations</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">NYC Locations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Years Serving NYC</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Personalized</div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://fitnessloungenyc.com/wp-content/uploads/2024/08/BW5A4265-scaled.jpg" alt="Fitness Lounge Training">
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Personal Training</span><span class="dot">●</span>
+    <span>Open Gym Membership</span><span class="dot">●</span>
+    <span>Independent Trainers</span><span class="dot">●</span>
+    <span>4 NYC Locations</span><span class="dot">●</span>
+    <span>No Hidden Fees</span><span class="dot">●</span>
+    <span>No Contracts</span><span class="dot">●</span>
+    <span>Cancel Anytime</span><span class="dot">●</span>
+    <span>Free Assessment</span><span class="dot">●</span>
+    <span>Personal Training</span><span class="dot">●</span>
+    <span>Open Gym Membership</span><span class="dot">●</span>
+    <span>Independent Trainers</span><span class="dot">●</span>
+    <span>4 NYC Locations</span><span class="dot">●</span>
+    <span>No Hidden Fees</span><span class="dot">●</span>
+    <span>No Contracts</span><span class="dot">●</span>
+    <span>Cancel Anytime</span><span class="dot">●</span>
+    <span>Free Assessment</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-container reveal-left">
+      <img src="https://fitnessloungenyc.com/wp-content/uploads/2024/02/BW5A2929-scaled.jpg" alt="Fitness Lounge Gym">
+      <div class="about-badge-float">
+        <span class="big-num">2018</span>
+        <small>Founded in NYC</small>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-label">Our Mission</span>
+      <h2 class="section-title">WELCOME TO <span>FITNESS LOUNGE</span></h2>
+      <p>We've been bringing trainers and clients together since 2018. Our mission is to help you get fit and stay healthy in a welcoming environment free from overcrowding, strict contracts, and hidden fees.</p>
+      <p>At Fitness Lounge, you're not just a member — you're part of our family. Our dedicated trainers prioritize your individual goals, ensuring personalized support and motivation every step of the way.</p>
+      <ul class="feature-list">
+        <li>No overcrowding — quality over quantity</li>
+        <li>Zero hidden fees or strict contracts</li>
+        <li>Clean, professional environment</li>
+        <li>Personalized trainer-to-client approach</li>
+        <li>Cancel your membership anytime, online</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">OUR <span>SERVICES</span></h2>
+    </div>
+    <a href="#contact" class="btn-outline">Get Started →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏋️</div>
+      <h3>Personal Training</h3>
+      <p>Maximize your potential with our professional personal training services. Our certified trainers use the latest techniques to keep you safe, efficient, and motivated on your fitness journey.</p>
+      <a href="#contact" class="card-link">Get Free Consultation →</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="service-icon">🏃</div>
+      <h3>Open Gym Membership</h3>
+      <p>Take charge of your own membership online! Choose your preferred location and enjoy a less crowded, quality gym environment. Flexible recurring plans — cancel anytime through your account.</p>
+      <a href="#contact" class="card-link">Request Info →</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="service-icon">💼</div>
+      <h3>Independent Trainer Space</h3>
+      <p>Our facility was thoughtfully designed by personal trainers for independent health and fitness contractors. Take control of your career and schedule in a vibrant, supportive setting.</p>
+      <a href="#contact" class="card-link">Contact Us →</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.3s">
+      <div class="service-icon">📋</div>
+      <h3>Free Fitness Assessment</h3>
+      <p>Not sure where to start? Book your complimentary health and fitness assessment with one of our professionals. We'll evaluate your goals and craft a plan tailored exactly to you.</p>
+      <a href="#contact" class="card-link">Book Now →</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.4s">
+      <div class="service-icon">🤝</div>
+      <h3>Trainer Matching</h3>
+      <p>We help connect you with the right trainer for your specific goals, personality, and schedule. Browse trainer profiles across all four of our NYC locations.</p>
+      <a href="#clubs" class="card-link">Browse Trainers →</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.5s">
+      <div class="service-icon">📍</div>
+      <h3>Multi-Location Access</h3>
+      <p>With four locations across NYC — Steinway, 31st St, Upper East Side, and Gramercy — there's always a Fitness Lounge close to you. Each location offers premium equipment and amenities.</p>
+      <a href="#clubs" class="card-link">See Locations →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLUBS ── -->
+<section id="clubs">
+  <span class="section-label reveal">Our Locations</span>
+  <h2 class="section-title reveal">EXPLORE A CLUB <span>NEAR YOU</span></h2>
+  <p class="section-desc reveal">Unrivaled group fitness classes, unparalleled personal training, and luxury amenities across four NYC neighborhoods.</p>
+  <div class="clubs-grid">
+    <div class="club-card reveal">
+      <img src="https://fitnessloungenyc.com/wp-content/uploads/2024/11/Picsart_25-09-30_19-53-22-440-scaled.png" alt="Fitness Lounge Steinway">
+      <div class="club-overlay"></div>
+      <a href="http://www.fitnessloungenyc.com" class="club-arrow" target="_blank">→</a>
+      <div class="club-info">
+        <h3>STEINWAY</h3>
+        <p>30-77 Steinway St, LIC, NY</p>
+      </div>
+    </div>
+    <div class="club-card reveal" style="transition-delay:.1s">
+      <img src="https://fitnessloungenyc.com/wp-content/uploads/2025/09/Picsart_25-09-30_18-10-24-076-scaled.png" alt="Fitness Lounge 31st">
+      <div class="club-overlay"></div>
+      <a href="http://www.fitnesslounge31st.com" class="club-arrow" target="_blank">→</a>
+      <div class="club-info">
+        <h3>31ST STREET</h3>
+        <p>25-79 31st St, LIC, NY</p>
+      </div>
+    </div>
+    <div class="club-card reveal" style="transition-delay:.2s">
+      <img src="https://fitnessloungenyc.com/wp-content/uploads/2025/09/Picsart_25-09-30_18-10-02-586-scaled.png" alt="Fitness Lounge UES">
+      <div class="club-overlay"></div>
+      <a href="http://www.fitnessloungeues.com" class="club-arrow" target="_blank">→</a>
+      <div class="club-info">
+        <h3>UPPER EAST SIDE</h3>
+        <p>1695 1st Ave., NY, NY</p>
+      </div>
+    </div>
+    <div class="club-card reveal" style="transition-delay:.3s">
+      <img src="https://fitnessloungenyc.com/wp-content/uploads/2024/11/Picsart_25-09-30_19-52-11-322-scaled.png" alt="Fitness Lounge Gramercy">
+      <div class="club-overlay"></div>
+      <a href="http://www.fitnessloungegrmc.com" class="club-arrow" target="_blank">→</a>
+      <div class="club-info">
+        <h3>GRAMERCY</h3>
+        <p>291 3rd Ave., NY, NY</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE BANNER ── -->
+<div id="quote-banner">
+  <blockquote>"Fitness is not about being better than someone else — it's about being better than you used to be."</blockquote>
+  <cite>The Fitness Lounge Philosophy</cite>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <span class="section-label reveal">Client Stories</span>
+    <h2 class="section-title reveal">WHAT PEOPLE <span>ARE SAYING</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p>Amazing space, easy to get to, and great equipment. Experienced trainers for truly individualized programming and results. Very happy I found this place!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Polina</div>
+          <div class="testi-role">Independent Trainer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p>Fitness Lounge has great personal trainers that give you that one-on-one experience you can't find at your regular local gym. Meet your fitness goals today — don't wait!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">L</div>
+        <div>
+          <div class="testi-name">Lizzie</div>
+          <div class="testi-role">Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p>The best of the best. Super neat and clean! The trainers are fabulous. Fitness Lounge is conveniently located, has the best trainers who motivate you to be your very best.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">I</div>
+        <div>
+          <div class="testi-name">Isha</div>
+          <div class="testi-role">Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.3s">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p>Very rare in life you get a second chance to experience a great feeling — knowing you are in a place where health and physical prosperity are in sync. That place is Fitness Lounge.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">B</div>
+        <div>
+          <div class="testi-name">Brandon</div>
+          <div class="testi-role">Client</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">LET'S START YOUR <span>JOURNEY</span></h2>
+      <p>Ready to transform your fitness? Reach out to us or fill in the form and one of our team members will be in touch within 24 hours.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <div class="label">Phone</div>
+            <div class="value">(347) 813-4200</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="label">Email</div>
+            <div class="value">Manager@FitnessLoungeNYC.com<br>FitnessLoungeNYC@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Our 4 Locations</div>
+            <div class="value">
+              30-77 Steinway St, Astoria, NY 11103<br>
+              25-79 31st St, Astoria, NY 11102<br>
+              1695 1st Ave., NY, NY 10128<br>
+              291 3rd Ave., NY, NY 10010
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal-right">
+      <h3>Send Us a Message</h3>
+      <p class="sub">We'll get back to you within 24 hours.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com">
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select>
+          <option value="">Select an option</option>
+          <option>Personal Training</option>
+          <option>Open Gym Membership</option>
+          <option>Free Fitness Assessment</option>
+          <option>Independent Trainer Space</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Location</label>
+        <select>
+          <option value="">Choose a location</option>
+          <option>Steinway (LIC)</option>
+          <option>31st Street (LIC)</option>
+          <option>Upper East Side</option>
+          <option>Gramercy</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea placeholder="Tell us about your fitness goals..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;display:flex;gap:8px;" onclick="alert('Thanks! We\'ll be in touch within 24 hours. 💪')">
+        Send Message ✦
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="newsletter-strip reveal">
+    <div>
+      <h4>Stay in the Loop 💪</h4>
+      <p>Get fitness tips, new trainer announcements, and club updates.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email">
+      <button onclick="alert('You\'re subscribed! Welcome to the Fitness Lounge family. 🎉')">Subscribe</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><span>FITNESS</span> LOUNGE</div>
+      <p>NYC's premier personal training facility. Bringing trainers and clients together since 2018. Your goals, our mission.</p>
+      <a href="https://www.instagram.com/fitnessloungenyc/" target="_blank" class="social-link">📸 @fitnessloungenyc</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Personal Training</a></li>
+        <li><a href="#services">Open Gym Membership</a></li>
+        <li><a href="#services">Trainer Space Rental</a></li>
+        <li><a href="#contact">Free Assessment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Locations</h4>
+      <ul>
+        <li><a href="http://www.fitnessloungenyc.com" target="_blank">Steinway LIC</a></li>
+        <li><a href="http://www.fitnesslounge31st.com" target="_blank">31st St LIC</a></li>
+        <li><a href="http://www.fitnessloungeues.com" target="_blank">Upper East Side</a></li>
+        <li><a href="http://www.fitnessloungegrmc.com" target="_blank">Gramercy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://fitnessloungenyc.com/terms-and-conditions/" target="_blank">Terms</a></li>
+        <li><a href="https://fitnessloungenyc.com/privacy-policy/" target="_blank">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2018–2026 Fitness Lounge, LLC. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="https://fitnessloungenyc.com/terms-and-conditions/" target="_blank">Terms</a>
+      <a href="https://fitnessloungenyc.com/privacy-policy/" target="_blank">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CHATBOT ── -->
+<button id="chatbot-btn" onclick="toggleChat()" aria-label="Open chat">💬</button>
+<div id="chatbot-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <h4>FL Assistant</h4>
+      <p>Fitness Lounge NYC · Online</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-btns" id="quickBtns"></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Type a message..." onkeydown="handleKey(event)">
+    <button class="chat-send" onclick="sendUserMsg()" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 80 ? 'rgba(8,8,8,0.98)' : 'rgba(8,8,8,0.88)';
+});
+
+// ── CHATBOT ──
+let chatOpen = false;
+let awaitingLocation = false;
+let awaitingTrainerInfo = false;
+
+const botResponses = {
+  greetings: ["hello","hi","hey","good morning","good afternoon","good evening","howdy","hiya","sup","yo","start","begin","help"],
+  membership: ["membership","join","member","subscribe","sign up","signup","gym access","open gym","price","pricing","cost","fee","how much","rates","plan"],
+  training: ["personal training","trainer","coach","personal trainer","workout","training","train","exercise","fitness goal","goal","program","routine"],
+  location: ["location","where","address","club","gym","steinway","31st","ues","upper east","gramercy","near me","directions","find"],
+  hours: ["hours","open","close","when","schedule","timing","time","what time"],
+  assessment: ["assessment","consultation","free","trial","evaluate","check","start","begin"],
+  independent: ["independent","contractor","rent","space","work","business","my clients","own clients","studio"],
+  contact: ["contact","email","phone","call","number","reach","manager","speak"],
+  cancel: ["cancel","stop","leave","quit","end membership","unsubscribe"],
+  thanks: ["thanks","thank you","thank","awesome","great","perfect","got it","okay","ok","cool","nice"],
+  bye: ["bye","goodbye","see you","later","cya","ttyl","farewell"],
+};
+
+const locationOptions = [
+  { name: "Steinway (LIC)", address: "30-77 Steinway St, Astoria, NY 11103" },
+  { name: "31st Street (LIC)", address: "25-79 31st St, Astoria, NY 11102" },
+  { name: "Upper East Side", address: "1695 1st Ave., NY, NY 10128" },
+  { name: "Gramercy", address: "291 3rd Ave., NY, NY 10010" },
+];
+
+const quickSets = {
+  main: ["🏋️ Personal Training", "🏃 Open Gym", "📍 Locations", "📋 Free Assessment", "💼 Trainer Space", "📞 Contact Us"],
+  services: ["Personal Training", "Open Gym Membership", "Free Assessment", "Back to Menu"],
+  locations: ["Steinway LIC", "31st Street LIC", "Upper East Side", "Gramercy", "Back to Menu"],
+};
+
+function getTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function addMsg(text, sender = 'bot', delay = 0) {
+  return new Promise(res => setTimeout(() => {
+    const msgs = document.getElementById('chatMessages');
+    const msgEl = document.createElement('div');
+    msgEl.className = `msg ${sender}`;
+    msgEl.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${getTime()}</div>`;
+    msgs.appendChild(msgEl);
+    msgs.scrollTop = msgs.scrollHeight;
+    res();
+  }, delay));
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot'; typing.id = 'typingIndicator';
+  typing.innerHTML = `<div class="typing-indicator"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function setQuickBtns(set) {
+  const container = document.getElementById('quickBtns');
+  container.innerHTML = '';
+  const btns = quickSets[set] || [];
+  btns.forEach(label => {
+    const btn = document.createElement('button');
+    btn.className = 'quick-btn';
+    btn.textContent = label;
+    btn.onclick = () => handleQuickBtn(label);
+    container.appendChild(btn);
+  });
+}
+
+function handleQuickBtn(label) {
+  addMsg(label, 'user');
+  document.getElementById('quickBtns').innerHTML = '';
+  setTimeout(() => processUserInput(label.replace(/^[🏋️🏃📍📋💼📞]\s*/u, '')), 300);
+}
+
+async function botReply(messages, quickSet = 'main', delay = 900) {
+  showTyping();
+  await new Promise(res => setTimeout(res, delay));
+  removeTyping();
+  for (let i = 0; i < messages.length; i++) {
+    await addMsg(messages[i], 'bot', i * 200);
+  }
+  setTimeout(() => setQuickBtns(quickSet), messages.length * 200 + 100);
+}
+
+function processUserInput(input) {
+  const lower = input.toLowerCase().trim();
+
+  if (botResponses.greetings.some(w => lower.includes(w))) {
+    botReply([
+      "👋 Hey there! Welcome to <strong>Fitness Lounge NYC</strong>!",
+      "I'm your virtual assistant. I can help you with memberships, personal training, locations, and more. What can I do for you today? 💪"
+    ]);
+    return;
+  }
+
+  if (botResponses.thanks.some(w => lower.includes(w))) {
+    botReply(["You're welcome! Anything else I can help you with? 😊"]);
+    return;
+  }
+
+  if (botResponses.bye.some(w => lower.includes(w))) {
+    botReply(["See you soon! Remember — every workout counts. Keep pushing! 💪🔥"]);
+    return;
+  }
+
+  if (botResponses.training.some(w => lower.includes(w))) {
+    botReply([
+      "🏋️ <strong>Personal Training at Fitness Lounge</strong>",
+      "Our certified personal trainers provide one-on-one coaching tailored to <em>your</em> specific goals — whether that's weight loss, muscle building, athletic performance, or overall wellness.",
+      "✅ Personalized workout plans<br>✅ Nutritional guidance<br>✅ Regular progress assessments<br>✅ Flexible scheduling<br>✅ All experience levels welcome",
+      "The best part? You can start with a <strong>FREE fitness assessment</strong>! Want me to help you get one? Just say 'free assessment'."
+    ]);
+    return;
+  }
+
+  if (botResponses.membership.some(w => lower.includes(w))) {
+    botReply([
+      "🏃 <strong>Open Gym Membership</strong>",
+      "Our membership plans give you access to a clean, never-overcrowded gym environment. Here's what makes us different:",
+      "✅ Manage your membership 100% online<br>✅ Cancel anytime (24hrs before billing date)<br>✅ No long-term contracts<br>✅ No hidden fees<br>✅ Limited memberships = never overcrowded",
+      "Memberships are location-specific. Which location interests you?<br><br><strong>• Steinway LIC</strong> · <strong>• 31st Street LIC</strong> · <strong>• Upper East Side</strong> · <strong>• Gramercy</strong>",
+      "📞 Call us at <strong>(347) 813-4200</strong> or email <strong>Manager@FitnessLoungeNYC.com</strong> to check availability!"
+    ]);
+    return;
+  }
+
+  if (botResponses.assessment.some(w => lower.includes(w))) {
+    botReply([
+      "📋 <strong>Free Fitness Assessment</strong>",
+      "We offer a complimentary health & fitness assessment — perfect if you're new to working out or want to level up your current routine.",
+      "During your free assessment, a professional will:<br>✅ Evaluate your current fitness level<br>✅ Discuss your health history & goals<br>✅ Build a personalized roadmap for success<br>✅ Recommend the best trainer for your needs",
+      "To book, scroll down to our <strong>Contact Form</strong> on this page, or reach out directly:<br>📞 (347) 813-4200<br>✉️ Manager@FitnessLoungeNYC.com"
+    ]);
+    return;
+  }
+
+  if (botResponses.independent.some(w => lower.includes(w))) {
+    botReply([
+      "💼 <strong>Independent Trainer Space</strong>",
+      "Our facility was designed <em>by</em> personal trainers <em>for</em> personal trainers. If you're an independent health or fitness contractor looking for a premium space to work with your clients — we've got you covered.",
+      "✅ Flexible scheduling & space booking<br>✅ Full professional gym equipment<br>✅ Connection to potential new clients<br>✅ Community of like-minded fitness professionals<br>✅ No traditional gym politics",
+      "📞 Contact us to discuss availability and rates:<br><strong>(347) 813-4200</strong> or <strong>Manager@FitnessLoungeNYC.com</strong>"
+    ]);
+    return;
+  }
+
+  if (lower.includes('steinway') || lower === 'steinway lic') {
+    botReply([
+      "📍 <strong>Fitness Lounge Steinway</strong>",
+      "📌 Address: <strong>30-77 Steinway St, Astoria, NY 11103</strong>",
+      "This is our flagship location — fully equipped with professional training stations, cardio equipment, and free weights. Convenient to multiple subway lines and street parking available.",
+      "Questions? Call <strong>(347) 813-4200</strong> or visit <a href='http://www.fitnessloungenyc.com' target='_blank' style='color:var(--lime)'>fitnessloungenyc.com</a>"
+    ]);
+    return;
+  }
+
+  if (lower.includes('31st') || lower === '31st street lic') {
+    botReply([
+      "📍 <strong>Fitness Lounge 31st Street</strong>",
+      "📌 Address: <strong>25-79 31st St, Astoria, NY 11102</strong>",
+      "Located in the heart of LIC — this location features state-of-the-art equipment and experienced trainers. Great access via the N/W trains.",
+      "Visit <a href='http://www.fitnesslounge31st.com' target='_blank' style='color:var(--lime)'>fitnesslounge31st.com</a> or call <strong>(347) 813-4200</strong>"
+    ]);
+    return;
+  }
+
+  if (lower.includes('upper east') || lower.includes('ues') || lower === 'upper east side') {
+    botReply([
+      "📍 <strong>Fitness Lounge Upper East Side</strong>",
+      "📌 Address: <strong>1695 1st Ave., NY, NY 10128</strong>",
+      "Our UES location serves Manhattan's Upper East Side with premium training services and a welcoming community atmosphere. Easily accessible via the Q/4/5/6 trains.",
+      "Visit <a href='http://www.fitnessloungeues.com' target='_blank' style='color:var(--lime)'>fitnessloungeues.com</a> or call <strong>(347) 813-4200</strong>"
+    ]);
+    return;
+  }
+
+  if (lower.includes('gramercy')) {
+    botReply([
+      "📍 <strong>Fitness Lounge Gramercy</strong>",
+      "📌 Address: <strong>291 3rd Ave., NY, NY 10010</strong>",
+      "Our newest location in the Gramercy neighborhood of Manhattan. Same exceptional quality and personal service as all Fitness Lounge clubs. Accessible via the 6 train.",
+      "Visit <a href='http://www.fitnessloungegrmc.com' target='_blank' style='color:var(--lime)'>fitnessloungegrmc.com</a> or call <strong>(347) 813-4200</strong>"
+    ]);
+    return;
+  }
+
+  if (botResponses.location.some(w => lower.includes(w))) {
+    botReply([
+      "📍 <strong>Our 4 NYC Locations</strong>",
+      "🏠 <strong>Steinway</strong> — 30-77 Steinway St, Astoria, NY 11103<br>🏠 <strong>31st Street</strong> — 25-79 31st St, Astoria, NY 11102<br>🏠 <strong>Upper East Side</strong> — 1695 1st Ave., NY, NY 10128<br>🏠 <strong>Gramercy</strong> — 291 3rd Ave., NY, NY 10010",
+      "Which location would you like to know more about?"
+    ], 'locations');
+    return;
+  }
+
+  if (botResponses.hours.some(w => lower.includes(w))) {
+    botReply([
+      "🕐 <strong>Hours of Operation</strong>",
+      "Hours vary by location and trainer schedule. For the most accurate and up-to-date hours, we recommend:",
+      "📞 <strong>Call us:</strong> (347) 813-4200<br>✉️ <strong>Email:</strong> Manager@FitnessLoungeNYC.com<br>📱 <strong>Instagram:</strong> @fitnessloungenyc",
+      "Our team is happy to find a time that works perfectly for your schedule!"
+    ]);
+    return;
+  }
+
+  if (botResponses.contact.some(w => lower.includes(w))) {
+    botReply([
+      "📞 <strong>Contact Fitness Lounge NYC</strong>",
+      "📱 <strong>Phone:</strong> (347) 813-4200<br>✉️ <strong>Email:</strong> Manager@FitnessLoungeNYC.com<br>📧 <strong>Alt Email:</strong> FitnessLoungeNYC@gmail.com<br>📸 <strong>Instagram:</strong> @fitnessloungenyc",
+      "Or scroll up and fill out our <strong>Contact Form</strong> — we'll respond within 24 hours! 😊"
+    ]);
+    return;
+  }
+
+  if (botResponses.cancel.some(w => lower.includes(w))) {
+    botReply([
+      "ℹ️ <strong>Cancellation Policy</strong>",
+      "You're in full control of your membership! Here's how it works:",
+      "✅ Cancel anytime through your <strong>online account</strong><br>⚠️ Must cancel at least <strong>24 hours</strong> before your billing date to avoid the next charge<br>⚠️ If you rejoin later, previous promotional rates cannot be guaranteed<br>⚠️ Availability may be limited upon rejoining",
+      "For help with your account: 📞 <strong>(347) 813-4200</strong>"
+    ]);
+    return;
+  }
+
+  // Default fallback
+  botReply([
+    "🤔 I'm not sure I understood that! Here's what I can help you with:",
+    "• 🏋️ Personal Training info<br>• 🏃 Gym Membership details<br>• 📍 Location addresses & directions<br>• 📋 Free fitness assessment<br>• 💼 Independent trainer space<br>• 📞 Contact information<br>• 🕐 Hours of operation",
+    "Just ask me anything about Fitness Lounge, or use the quick buttons below! 👇"
+  ]);
+}
+
+function sendUserMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, 'user');
+  input.value = '';
+  document.getElementById('quickBtns').innerHTML = '';
+  setTimeout(() => processUserInput(text), 300);
+}
+
+function handleKey(e) { if (e.key === 'Enter') sendUserMsg(); }
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chatbot-window');
+  win.classList.toggle('open', chatOpen);
+  if (chatOpen && document.getElementById('chatMessages').children.length === 0) {
+    initChat();
+  }
+}
+
+async function initChat() {
+  await addMsg("👋 Hello! Welcome to <strong>Fitness Lounge NYC</strong>!", 'bot', 400);
+  await addMsg("I'm here to help you with everything — memberships, personal training, locations, and more. What brings you here today? 💪", 'bot', 900);
+  setTimeout(() => setQuickBtns('main'), 1200);
+}
+</script>
+</body>
+</html>
